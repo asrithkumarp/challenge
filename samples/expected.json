@@ -1,0 +1,147 @@
+{
+  "01_clean.pdf": {
+    "vendor": "Example Civic Supplies Ltd",
+    "invoice_number": "FAKE-1001",
+    "date": "2026-01-10",
+    "due_date": "2026-02-10",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Office chairs",
+        "quantity": "2",
+        "amount": "100.00"
+      },
+      {
+        "description": "Delivery",
+        "quantity": "1",
+        "amount": "20.00"
+      }
+    ],
+    "gross_before_discount": "120.00",
+    "discount": "0.00",
+    "subtotal": "120.00",
+    "shipping": "0.00",
+    "shipping_included_in_line_items": false,
+    "discount_already_in_line_amounts": true,
+    "tax": "24.00",
+    "rounding": "0.00",
+    "total": "144.00"
+  },
+  "02_blurry.jpg": {
+    "vendor": "Blurred Test Services",
+    "invoice_number": "FAKE-BLUR",
+    "date": "2026-02-15",
+    "due_date": "2026-03-15",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Consultancy",
+        "quantity": "1",
+        "amount": "500.00"
+      }
+    ],
+    "gross_before_discount": "500.00",
+    "discount": "50.00",
+    "subtotal": "450.00",
+    "shipping": "0.00",
+    "shipping_included_in_line_items": false,
+    "discount_already_in_line_amounts": true,
+    "tax": "90.00",
+    "rounding": "0.00",
+    "total": "540.00"
+  },
+  "03_rotated.png": {
+    "vendor": "Rotated Records Ltd",
+    "invoice_number": "FAKE-Rotate",
+    "date": "2026-04-03",
+    "due_date": "2026-05-03",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Records",
+        "quantity": "3",
+        "amount": "75.00"
+      }
+    ],
+    "gross_before_discount": null,
+    "discount": "0.00",
+    "subtotal": "225.00",
+    "shipping": "0.00",
+    "shipping_included_in_line_items": false,
+    "discount_already_in_line_amounts": false,
+    "tax": "47.00",
+    "rounding": "0.00",
+    "total": "272.00"
+  },
+  "04_wrong_total.pdf": {
+    "vendor": "Wrong Total Workshop",
+    "invoice_number": "FAKE-WRONG",
+    "date": "2026-03-01",
+    "due_date": null,
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Service",
+        "quantity": "1",
+        "amount": "100.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "20.00",
+    "total": "125.00"
+  },
+  "05_duplicate.pdf": {
+    "vendor": "Example Civic Supplies Ltd",
+    "invoice_number": "FAKE-1001",
+    "date": "2026-01-10",
+    "due_date": "2026-02-10",
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Office chairs",
+        "quantity": "2",
+        "amount": "100.00"
+      },
+      {
+        "description": "Delivery",
+        "quantity": "1",
+        "amount": "20.00"
+      }
+    ],
+    "subtotal": "120.00",
+    "tax": "24.00",
+    "total": "144.00"
+  },
+  "06_multipage.pdf": {
+    "vendor": "Example Civic Supplies Ltd",
+    "invoice_number": "FAKE-1001",
+    "line_items": [
+      {
+        "description": "Line A",
+        "quantity": "2",
+        "amount": "60.00"
+      },
+      {
+        "description": "Line B",
+        "quantity": "1",
+        "amount": "40.00"
+      }
+    ],
+    "subtotal": "100.00",
+    "tax": "20.00",
+    "total": "120.00"
+  },
+  "07_missing_fields.png": {
+    "vendor": null,
+    "invoice_number": "FAKE-MISSING",
+    "due_date": null,
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Support",
+        "quantity": "1",
+        "amount": null
+      }
+    ]
+  }
+}

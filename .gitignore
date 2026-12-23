@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pytest_cache/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment and local configuration
+.env
+.streamlit/secrets.toml
+
+# SQLite and runtime output
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated local artifacts
+.DS_Store
+Thumbs.db
+
+# Local challenge attachments not part of fake test-data set
+/2026-12-23T11-35_export.csv
+/image.png
