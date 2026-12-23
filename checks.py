@@ -202,6 +202,24 @@ def check_arithmetic(invoice: Mapping) -> list[str]:
     return reasons
 
 
+def check_gross(invoice: Mapping) -> list[str]:
+    gross = to_decimal(invoice.get("gross_before_discount"))
+    if gross is None:
+        return []
+    calc = Decimal("0")
+    for item in invoice.get("line_items") or []:
+        qty = to_decimal(item.get("quantity") or "1")
+        price = to_decimal(item.get("unit_price"))
+        if qty is None or price is None:
+            return ["Cannot verify line items against gross amount."]
+        calc += qty * price
+    if invoice.get("shipping_included_in_line_items") is False:
+        calc += to_decimal(invoice.get("shipping")) or 0
+    if not _same_money(calc, gross):
+        return [f"Quantity x price ({calc}) does not match gross ({gross})."]
+    return []
+
+
 def check_duplicates(
     invoice: Mapping, history: Optional[Iterable[Mapping]] = None
 ) -> list[str]:
@@ -248,6 +266,7 @@ def run_checks(
     reasons.extend(check_missing_fields(invoice))
     reasons.extend(check_dates(invoice, today=today))
     reasons.extend(check_arithmetic(invoice))
+    reasons.extend(check_gross(invoice))
     reasons.extend(check_duplicates(invoice, history=history))
     # Preserve deterministic, nonduplicate reasons where practical.
     return list(dict.fromkeys(reasons))

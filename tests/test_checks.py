@@ -1,7 +1,13 @@
 from datetime import date
 from decimal import Decimal
 
-from checks import check_arithmetic, check_dates, check_duplicates, run_checks
+from checks import (
+    check_arithmetic,
+    check_dates,
+    check_duplicates,
+    check_gross,
+    run_checks,
+)
 
 
 def valid_invoice():
@@ -154,3 +160,29 @@ def test_gross_before_discount_and_rounding_check():
     invoice["discount_already_in_line_amounts"] = True
 
     assert check_arithmetic(invoice) == []
+
+
+def test_gross_check_catches_wrong_quantity_and_amount():
+    invoice = valid_invoice()
+    invoice["gross_before_discount"] = "120.00"
+    invoice["discount_already_in_line_amounts"] = True
+    invoice["line_items"] = [
+        {"description": "Wrong chair", "quantity": "24", "unit_price": "999999", "amount": "999999"},
+    ]
+
+    assert check_gross(invoice) == [
+        "Quantity x price (23999976) does not match gross (120.00)."
+    ]
+
+
+def test_gross_check_runs_when_discount_box_is_ticked():
+    invoice = valid_invoice()
+    invoice["gross_before_discount"] = "120.00"
+    invoice["discount_already_in_line_amounts"] = True
+    invoice["line_items"] = [
+        {"description": "Chair", "quantity": "24", "unit_price": "999999", "amount": "999999"},
+    ]
+
+    reasons = run_checks(invoice)
+
+    assert any("Quantity x price" in reason for reason in reasons)

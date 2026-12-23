@@ -1,10 +1,9 @@
 # Verification log
 
-**Status:** Automated repository checks recorded; live Gemini, browser and
-deployment execution remain to be confirmed by the submitter.
+**Status:** Automated repository checks and the submitter-reported X33 live
+Gemini run are recorded; deployment execution remains to be confirmed.
 
-No live Gemini extraction or deployment result is claimed unless an observed
-result is recorded below.
+No deployment result is claimed unless an observed result is recorded below.
 
 ## Automated tests
 
@@ -33,7 +32,7 @@ result is recorded below.
 | App starts locally | Streamlit process started and port 8502 returned HTTP 200; not a browser interaction record |
 | Upload preview works | Automated: preview code and supported PDF/image branches are present; browser interaction not executed |
 | Missing-key error is clear | Automated: missing-key branch is present in `app.py`; browser interaction not executed |
-| Live Gemini extraction works | Not run: no live API request was performed for this verification; mocked extraction tests passed |
+| Live Gemini extraction works | Submitter-reported X33 run performed; Gemini read 25,700.00 as the invoice subtotal in that extraction. Mocked extraction tests passed, but no independent automated comparison of the live X33 output is recorded. |
 | Edited fields recheck correctly | Automated arithmetic tests passed; browser interaction not executed |
 | Approval is blocked by review reasons | Automated: approval control is implemented with `disabled=bool(reasons)`; browser interaction not executed |
 | SQLite history records approval | Automated unit checks do not exercise the browser/SQLite approval path; browser interaction not executed |
@@ -72,9 +71,19 @@ Automated checks performed:
 
 Not performed automatically:
 
-- Live Gemini extraction/field-by-field invoice comparison.
+- Independent automated/live field-by-field X33 extraction comparison.
 - Streamlit browser upload, edit, approval and SQLite interaction.
 - Deployment.
 
-The submitter should add dated browser screenshots/actions, live Gemini output,
-source comparisons and deployment evidence as separate observed entries.
+The X33 live run should be treated as submitter-reported evidence, not an
+independent automated extraction assertion. Browser screenshots/actions,
+additional live Gemini source comparisons and deployment evidence should be
+added as separate observed entries.
+
+## Known extraction limit
+
+Quantity x price validation can catch arithmetic that conflicts with a gross
+amount, but it cannot detect an incorrect printed line amount when quantity
+and unit price are internally consistent. For example, a wrong printed amount
+can pass if its quantity x unit price agrees with the gross amount; source
+review remains required.

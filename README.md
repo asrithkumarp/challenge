@@ -13,17 +13,20 @@ tool, not an authorization or payment system.
 
 See [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md).
 
-The key working answer received was that “subtotal” means the taxable printed
-subtotal after discount, and that gross before discount, discount, shipping,
-rounding, and tax should be treated separately. Additional council-specific
-questions remain open, including production duplicate scope and retained-history
-policy.
+My working assumption is that “subtotal” means the taxable printed subtotal
+after discount, and that gross before discount, discount, shipping, rounding,
+and tax should be treated separately. This has not been confirmed by council
+policy. Additional council-specific questions remain open, including production
+duplicate scope and retained-history policy.
 
 ## Assumptions I made
 
 - A single council user can operate without login for this prototype.
 - A clerk can verify every extraction against the source document.
 - No line should be treated as safe for payment solely because automated checks pass.
+- Quantity x unit-price checks can catch conflicts with gross, but they cannot
+  detect an incorrect printed line amount when quantity and unit price are
+  internally consistent. Clerks must compare line amounts with the source.
 - Invoice dates use `YYYY-MM-DD` internally.
 - SQLite is a prototype/local review-history store, not production accounting data.
 - Free-hosted or Streamlit Cloud storage may be ephemeral.
