@@ -60,7 +60,8 @@
       {
         "description": "Records",
         "quantity": "3",
-        "amount": "75.00"
+        "unit_price": "75.00",
+        "amount": "225.00"
       }
     ],
     "gross_before_discount": null,

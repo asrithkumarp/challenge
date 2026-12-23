@@ -27,6 +27,8 @@ duplicate scope and retained-history policy.
 - Quantity x unit-price checks can catch conflicts with gross, but they cannot
   detect an incorrect printed line amount when quantity and unit price are
   internally consistent. Clerks must compare line amounts with the source.
+- The prototype does not flag unusually old invoices (for example, a 2018
+  invoice) without an additional council policy; date-age review is not included.
 - Invoice dates use `YYYY-MM-DD` internally.
 - SQLite is a prototype/local review-history store, not production accounting data.
 - Free-hosted or Streamlit Cloud storage may be ephemeral.

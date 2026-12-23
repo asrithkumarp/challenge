@@ -79,8 +79,11 @@ missing value. Preserve invoice text as it appears. Dates must use YYYY-MM-DD
 when clearly available in that or an unambiguous alternative calendar date.
 Line-item amounts and totals should be strings without currency symbols,
 thousands separators, or surrounding text. Include every visible line item.
+subtotal is the taxable amount after discounts. A printed "TOTAL BEFORE TAX"
+that is before discount belongs in gross_before_discount. Use null if unclear.
 Extract gross_before_discount and invoice-level discount, shipping, and rounding
-as strings, using "0" if a value is not shown. Never guess. Set
+as strings, using "0" if discount, shipping, or rounding are not shown and null
+for gross_before_discount if no gross is shown. Never guess. Set
 shipping_included_in_line_items to true only when a shipping amount is already
 included in a line-item amount, false when shipping is separate, and null when
 unclear. Set discount_already_in_line_amounts to true when printed line amounts

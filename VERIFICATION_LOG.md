@@ -9,7 +9,7 @@ No deployment result is claimed unless an observed result is recorded below.
 
 | Run | Command | Observed result | Date/environment |
 |---|---|---|---|
-| Deterministic checks and mocked extraction | `.venv\Scripts\python.exe -m pytest -q` | 20 passed in 0.38–0.39s (observed 2026-12-23) | Windows, Python `.venv`, `E:\challenge` |
+| Deterministic checks and mocked extraction | `.venv\Scripts\python.exe -m pytest -q` | 22 passed in 0.43–0.53s (observed 2026-12-23) | Windows, Python `.venv`, `E:\challenge` |
 | Python compilation | `python -m py_compile app.py extract.py checks.py` | Passed (observed 2026-12-23) | Windows, Python `.venv`, `E:\challenge` |
 | Local app smoke/start | `streamlit run app.py --server.headless true --server.port 8502`, then HTTP HEAD | Streamlit started on port 8502 and returned HTTP 200 (observed 2026-12-23) | Windows, Python `.venv`, `E:\challenge` |
 
@@ -32,7 +32,7 @@ No deployment result is claimed unless an observed result is recorded below.
 | App starts locally | Streamlit process started and port 8502 returned HTTP 200; not a browser interaction record |
 | Upload preview works | Automated: preview code and supported PDF/image branches are present; browser interaction not executed |
 | Missing-key error is clear | Automated: missing-key branch is present in `app.py`; browser interaction not executed |
-| Live Gemini extraction works | Submitter-reported X33 run performed; Gemini read 25,700.00 as the invoice subtotal in that extraction. Mocked extraction tests passed, but no independent automated comparison of the live X33 output is recorded. |
+| Live Gemini extraction works | Blocked in automated browser attempt: Gemini returned API_KEY_INVALID for the configured local key. Submitter-reported X33 run remains recorded separately; Gemini read 25,700.00 as the invoice subtotal in that extraction. No independent live fake-sample extraction output is recorded. |
 | Edited fields recheck correctly | Automated arithmetic tests passed; browser interaction not executed |
 | Approval is blocked by review reasons | Automated: approval control is implemented with `disabled=bool(reasons)`; browser interaction not executed |
 | SQLite history records approval | Automated unit checks do not exercise the browser/SQLite approval path; browser interaction not executed |
@@ -62,7 +62,7 @@ deterministic model and synthetic arithmetic test.
 
 Automated checks performed:
 
-- `pytest -q`: 20 passed.
+- `pytest -q`: 22 passed.
 - `py_compile app.py extract.py checks.py`: passed.
 - Sample inventory: 7 expected JSON entries and 7 supported sample files found;
   4 PDFs opened (1/1/1/2 pages), and 3 JPG/PNG images opened at their recorded
@@ -74,6 +74,11 @@ Not performed automatically:
 - Independent automated/live field-by-field X33 extraction comparison.
 - Streamlit browser upload, edit, approval and SQLite interaction.
 - Deployment.
+
+Live Gemini runs for all seven fake samples were not performed: the shared key
+was removed and the replacement credential available to the running app was
+rejected as invalid. The sample rows therefore cannot honestly state what the
+live tool read or got wrong.
 
 The X33 live run should be treated as submitter-reported evidence, not an
 independent automated extraction assertion. Browser screenshots/actions,
@@ -87,3 +92,6 @@ amount, but it cannot detect an incorrect printed line amount when quantity
 and unit price are internally consistent. For example, a wrong printed amount
 can pass if its quantity x unit price agrees with the gross amount; source
 review remains required.
+
+The date checks do not flag unusually old invoices (including 2018 X33-style
+dates) unless a council-specific age policy is configured.

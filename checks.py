@@ -112,7 +112,7 @@ def check_dates(invoice: Mapping, today: Optional[date] = None) -> list[str]:
 
 def check_arithmetic(invoice: Mapping) -> list[str]:
     reasons = []
-    gross = _money(invoice.get("gross_before_discount"))
+    gross = _money(invoice.get("gross_before_discount")) or None
     subtotal = _money(invoice.get("subtotal"))
     discount = _money(invoice.get("discount"))
     if gross is not None:
@@ -204,12 +204,14 @@ def check_arithmetic(invoice: Mapping) -> list[str]:
 
 def check_gross(invoice: Mapping) -> list[str]:
     gross = to_decimal(invoice.get("gross_before_discount"))
-    if gross is None:
+    if not gross:
         return []
     calc = Decimal("0")
     for item in invoice.get("line_items") or []:
         qty = to_decimal(item.get("quantity") or "1")
         price = to_decimal(item.get("unit_price"))
+        if price is None:
+            qty, price = Decimal("1"), to_decimal(item.get("amount"))
         if qty is None or price is None:
             return ["Cannot verify line items against gross amount."]
         calc += qty * price
